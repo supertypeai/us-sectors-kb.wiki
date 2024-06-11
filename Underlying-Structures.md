@@ -1,6 +1,6 @@
 This section focuses on the underlying tables, views and functions that support the front-end views.
 
-# Table
+# Tables
 ## company_owner
 Specify the position of a person in a company
 - id: surrogate key for the table
@@ -173,3 +173,10 @@ PLACEHOLDER
 
 ## senator_transaction_disclosure
 PLACEHOLDER
+
+# Materialized Views
+
+# Views
+## insider_transactions
+
+## institution_holdings
