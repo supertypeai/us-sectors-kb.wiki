@@ -7,6 +7,8 @@ Example usage for `cron_function.py`:
 python cron_function.py --name update_price_chg_30d
 python cron_function.py --name function_name --args arg1 arg2 arg3
 ```
+Actions:  
+https://github.com/supertypeai/us-sectors-kb/wiki/Underlying-Structures#database-cron
 
 # [sectors_us_insider_trading](https://github.com/supertypeai/sectors_us_insider_trading)
 
@@ -16,29 +18,24 @@ PLACHOLDER
 
 # [sectors_yf_data_updater](https://github.com/supertypeai/sectors_yf_data_updater)
 Update data from yfinance Python library for the following table:
-
-idx_daily_data
-idx_key_stats
-idx_financials_quarterly
-idx_financials_annual
-idx_ipo_perf
+```
+daily_data
+key_stats
+financials_quarterly
+financials_annual
+```
 Actions:
-Name: Update idx_financials_annual with YFDataUpdater
+Name: Update US financials_annual with USYFDataUpdater  
+Schedule: cron: '0 1 * * 6' # run at 10th day of every saturday at 0:800 GMT+7  
+Name: Update idx_financials_quarterly with YFDataUpdater  
 
-Description: Update annual financial data from YF API. To be used on sectors_etl_pipeline workflow.
-Schedule: workflow_dispatch
-Name: Update idx_financials_quarterly with YFDataUpdater
+Name: Update US financials_quarterly with USYFDataUpdater  
+Schedule: cron: '0 1 * * 6' # run at 10th day of every saturday at 0:800 GMT+7  
+Name: Update idx_key_stats with YFDataUpdater  
 
-Description: Update quarterly financial data from YF API. To be used on sectors_etl_pipeline workflow.
-Schedule: workflow_dispatch
-Name: Update idx_key_stats with YFDataUpdater
-
-Description: Update idx_key_stats data (forward_eps, recommendation_mean, employee_num) from YF API.
-Schedule: cron: '0 13 10 * *' (run at 10th day of every month at 20:00 GMT+7)
-**Name: Update idx_ipo_perf
-
-Description: Update null idx_ipo_perf data from YF API.
-Schedule: cron: '0 13 10 * *' (run at 10th day of every month at 20:00 GMT+7)
+Name: Update US key_stats with USYFDataUpdater  
+Schedule cron: '0 13 10 * *' # run at 10th day of every month at 20:00 GMT+7  
+Name: Update idx_ipo_perf  
 
 # [sectors_us_profile_updater](https://github.com/supertypeai/sectors_us_profile_updater)  
 Add new company information to `company_profile` and `company_stock` tables  
