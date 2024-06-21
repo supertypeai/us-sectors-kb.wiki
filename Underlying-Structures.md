@@ -76,7 +76,7 @@ Contain financial data about the company (derived from income statement, balance
 - free_cash_flow - the remaining amount of money a company has after paying its operating expenses (OpEx) and capital expenditures (CapEx)
 - interest_expense_non_operating - the payable cost from borrowed funds
 - operating_income - a company's earnings after deducting operational expenses (wages, COGS)
-- source: refer to the `current_source` of `idx_company_profile`
+- source: refer to the `current_source` of `company_profile`
 - updated_on
 
 ## form_13f_filing
@@ -178,5 +178,49 @@ PLACEHOLDER
 
 # Views
 ## insider_transactions
+View reresentation of insider trading transactions.    
+Columns:  
+-symbol  
+-name: The name of the person involved in the transaction  
+-transaction_date  
+-shares  
+-price_per_share  
+-buy_sell  
+-ownership_nature  
+-reporting_date  
+-url  
+-price_chg_30d  
+-price_chg_60d  
+-position: The position of the person within the company
 
 ## institution_holdings
+PLACEHOLDER
+
+# Functions used in scripts/in database
+## get_last_daily_data()    
+Retrieve daily data based on the latest date of each symbol  
+Used in: Used in: sectors_yf_data_updater - usyfdataupdater.py
+
+## get_last_date(table_name)  
+Retrieve the latest date of each symbol  
+Args: table_name - The table name of which the data is to be retrieved from.  
+Used in: sectors_yf_data_updater - usyfdataupdater.py 
+
+## get_outdated_symbols(table_name, source)   
+Retrieve outdated symbols from 'table_name' (financials_quarterly. financials_annual) if the latest financial quarter/ annual date for that symbol is behind the current quarter/annual date.  
+Used in: sectors_yf_data_updater - usyfdataupdater.py
+
+## get_latest_form_4()   
+returns the latest Form 4 filings for each company symbol, including the filing date and the accession numbers of those filings
+Used in: sectors_us_insider_trading - filing_4_parser.py
+
+## update_price_chg_30d()  
+Update a column price_chg_30d in the form_4_transaction table. This column represents the percentage change in the stock price 30 days after the insider transaction date.
+
+## update_price_chg_60d()  
+Update a column price_chg_60d in the form_4_transaction table. This column represents the percentage change in the stock price 30 days after the transaction date.
+
+# Database Cron  
+Using cron_function.py in Github Action  
+## update_price_chg.yml: Execute update_price_chg_30d() and update_price_chg_60d() every tuesday to saturday at 00:00 GMT
+
