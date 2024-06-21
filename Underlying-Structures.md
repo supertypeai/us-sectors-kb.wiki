@@ -222,5 +222,6 @@ Update a column price_chg_60d in the form_4_transaction table. This column repre
 
 # Database Cron  
 Using cron_function.py in Github Action  
-## update_price_chg.yml: Execute update_price_chg_30d() and update_price_chg_60d() every tuesday to saturday at 00:00 GMT
+## update_price_chg.yml  
+Execute update_price_chg_30d() and update_price_chg_60d() every tuesday to saturday at 00:00 GMT
 
