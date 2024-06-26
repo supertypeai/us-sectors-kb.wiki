@@ -11,7 +11,12 @@ Actions:
 https://github.com/supertypeai/us-sectors-kb/wiki/Underlying-Structures#database-cron
 
 # [sectors_us_insider_trading](https://github.com/supertypeai/sectors_us_insider_trading)
-
+Parse data from SEC Form 4 XML (e.g. https://www.sec.gov/Archives/edgar/data/2488/000000248822000108/xslF345X03/wf-form4_165420068129969.xml) and update them to the following tables: sec_person, company_owner, form_4_filing and form_4_transaction
+Example usage: 
+```
+python filing_4_parser.py -batch_size 200 -batch_num 1
+python filing_4_parser.py -bs 200 -bn 1
+```
 
 # [sectors_us_institution_holding](https://github.com/supertypeai/sectors_us_institution_holding)
 PLACHOLDER
